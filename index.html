@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>즐거운 5학년 영어 - Lesson 4 단어 공부방</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind 설정 커스터마이징 (둥글둥글하고 아기자기한 폰트 및 애니메이션 지원용) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pastelPink: '#FFF0F5',
+                        pastelBlue: '#E6F2FF',
+                        pastelYellow: '#FFFDE6',
+                        pastelGreen: '#EBF7EE',
+                        pastelPurple: '#F3E8FF',
+                        studyDark: '#4A5568',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide 아이콘 라이브러리 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap');
+        
+        body {
+            font-family: 'Nanum Gothic', sans-serif;
+            background-color: #f7fafc;
+        }
+        .title-font {
+            font-family: 'Jua', sans-serif;
+        }
+        
+        /* 3D 카드 뒤집기 효과 스타일 정의 */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] min-h-screen pb-12">
+
+    <!-- 귀여운 헤더 영역 -->
+    <header class="bg-gradient-to-r from-pink-300 via-yellow-200 to-cyan-300 p-6 shadow-md rounded-b-3xl text-center max-w-4xl mx-auto relative overflow-hidden">
+        <!-- 배경의 떠다니는 구름 장식 -->
+        <div class="absolute top-2 left-4 text-white opacity-40 animate-bounce" style="animation-duration: 4s;"><i data-lucide="cloud" class="w-12 h-12"></i></div>
+        <div class="absolute top-4 right-6 text-white opacity-40 animate-bounce" style="animation-duration: 5s;"><i data-lucide="cloud" class="w-16 h-16"></i></div>
+        
+        <span class="bg-white text-pink-500 font-extrabold px-4 py-1.5 rounded-full text-xs sm:text-sm shadow-sm tracking-wider uppercase inline-block mb-2">Elementary Grade 5</span>
+        <h1 class="text-3xl sm:text-4xl title-font text-slate-800 tracking-wide drop-shadow-sm flex items-center justify-center gap-2">
+            <span>📚 Lesson 4. Words</span>
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 mt-1 font-semibold">재미있는 게임과 카드로 오늘의 단어 20개를 완벽하게 마스터해요!</p>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <main class="max-w-4xl mx-auto px-4 mt-6">
+
+        <!-- 탭 네비게이션 메뉴 -->
+        <nav class="flex justify-between bg-white p-2 rounded-2xl shadow-sm mb-6 gap-1 sm:gap-2">
+            <button onclick="switchTab('list')" id="tab-list" class="flex-1 py-3 text-sm sm:text-base font-bold rounded-xl transition duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 bg-gradient-to-r from-pink-100 to-pink-200 text-pink-700 shadow-sm border border-pink-200">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                <span>단어장</span>
+            </button>
+            <button onclick="switchTab('flash')" id="tab-flash" class="flex-1 py-3 text-sm sm:text-base font-bold rounded-xl transition duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 text-slate-600 hover:bg-slate-50">
+                <i data-lucide="layers" class="w-4 h-4"></i>
+                <span>플래시 카드</span>
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="flex-1 py-3 text-sm sm:text-base font-bold rounded-xl transition duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 text-slate-600 hover:bg-slate-50">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>객관식 퀴즈</span>
+            </button>
+            <button onclick="switchTab('match')" id="tab-match" class="flex-1 py-3 text-sm sm:text-base font-bold rounded-xl transition duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 text-slate-600 hover:bg-slate-50">
+                <i data-lucide="puzzle" class="w-4 h-4"></i>
+                <span>매칭 게임</span>
+            </button>
+        </nav>
+
+        <!-- (1) 단어장 모드 (Vocabulary List) -->
+        <section id="sect-list" class="tab-content block">
+            <div class="bg-white p-6 rounded-3xl shadow-md border-4 border-pink-100">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6 pb-4 border-b border-dashed border-pink-200">
+                    <h2 class="text-xl font-extrabold text-pink-600 flex items-center gap-2">
+                        <span class="text-2xl">📝</span> 귀여운 그림 단어장
+                    </h2>
+                    <div class="flex gap-2">
+                        <button onclick="toggleKoreanMeanings()" class="px-4 py-2 bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold rounded-xl text-sm transition flex items-center gap-1.5 shadow-sm">
+                            <i data-lucide="eye-off" class="w-4 h-4" id="toggle-eye-icon"></i>
+                            <span id="toggle-btn-text">뜻 숨기기</span>
+                        </button>
+                        <button onclick="speakAll()" class="px-4 py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 font-bold rounded-xl text-sm transition flex items-center gap-1.5 shadow-sm">
+                            <i data-lucide="volume-2" class="w-4 h-4"></i>
+                            <span>전체 발음 듣기</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 단어 리스트 그리드 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="words-grid">
+                    <!-- 자바스크립트에서 동적으로 렌더링 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- (2) 플래시 카드 모드 (Flashcards) -->
+        <section id="sect-flash" class="tab-content hidden">
+            <div class="bg-white p-6 rounded-3xl shadow-md border-4 border-sky-100 flex flex-col items-center">
+                <h2 class="text-xl font-extrabold text-sky-600 mb-2 flex items-center gap-2">
+                    <span class="text-2xl">💡</span> 카드를 뒤집어서 맞춰보세요!
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mb-6 text-center">카드를 클릭(터치)하면 뒤집어집니다. 스피커 버튼을 눌러 발음을 들으세요.</p>
+
+                <!-- 플래시 카드 컨테이너 -->
+                <div class="w-full max-w-sm h-72 sm:h-80 perspective-1000 cursor-pointer mb-6" id="flash-card-outer">
+                    <div id="flash-card-inner" class="w-full h-full relative transform-style-3d transition-transform duration-500 rounded-3xl shadow-lg border-2 border-slate-100">
+                        
+                        <!-- 앞면 (영어 단어) -->
+                        <div class="absolute w-full h-full backface-hidden bg-pastelBlue rounded-3xl flex flex-col justify-between p-6 text-center">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-sky-600 px-3 py-1 bg-white rounded-full shadow-sm" id="card-index-tag">0 / 0</span>
+                                <button onclick="event.stopPropagation(); playCurrentWordAudio();" class="p-2.5 bg-white text-sky-500 rounded-full hover:bg-sky-50 transition shadow-sm border border-sky-100">
+                                    <i data-lucide="volume-2" class="w-6 h-6"></i>
+                                </button>
+                            </div>
+                            <div class="flex flex-col items-center justify-center flex-grow">
+                                <div class="text-6xl mb-4" id="card-front-emoji">✈️</div>
+                                <div class="text-4xl font-extrabold text-slate-800 tracking-wide title-font" id="card-front-word">airplane</div>
+                            </div>
+                            <div class="text-xs font-semibold text-sky-500 animate-pulse">카드를 탭해서 뜻 확인하기</div>
+                        </div>
+
+                        <!-- 뒷면 (한국어 의미) -->
+                        <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-pastelPink rounded-3xl flex flex-col justify-between p-6 text-center">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-pink-600 px-3 py-1 bg-white rounded-full shadow-sm">정답 확인</span>
+                                <button onclick="event.stopPropagation(); playCurrentWordAudio();" class="p-2.5 bg-white text-pink-500 rounded-full hover:bg-pink-50 transition shadow-sm border border-pink-100">
+                                    <i data-lucide="volume-2" class="w-6 h-6"></i>
+                                </button>
+                            </div>
+                            <div class="flex flex-col items-center justify-center flex-grow">
+                                <div class="text-4xl font-extrabold text-pink-700 mb-3" id="card-back-meaning">비행기</div>
+                                <div class="text-lg font-bold text-slate-600" id="card-back-word">airplane</div>
+                            </div>
+                            <div class="text-xs font-semibold text-pink-400">다시 탭하면 영어가 보여요</div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 컨트롤 버튼 -->
+                <div class="flex items-center gap-4 w-full max-w-sm justify-between">
+                    <button onclick="prevCard()" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition flex items-center justify-center gap-1.5 border border-slate-200">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        <span>이전 카드</span>
+                    </button>
+                    <button onclick="shuffleCards()" class="p-3 bg-amber-100 hover:bg-amber-200 text-amber-700 font-bold rounded-2xl transition border border-amber-200" title="카드 섞기">
+                        <i data-lucide="shuffle" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="nextCard()" class="flex-1 py-3 bg-sky-500 hover:bg-sky-600 text-white font-bold rounded-2xl transition flex items-center justify-center gap-1.5 shadow-md shadow-sky-200">
+                        <span>다음 카드</span>
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- (3) 객관식 퀴즈 모드 (Quiz) -->
+        <section id="sect-quiz" class="tab-content hidden">
+            <div class="bg-white p-6 rounded-3xl shadow-md border-4 border-emerald-100">
+                <!-- 퀴즈 준비 화면 -->
+                <div id="quiz-setup" class="text-center py-8">
+                    <span class="text-5xl mb-4 inline-block">🎯</span>
+                    <h2 class="text-2xl font-extrabold text-slate-800 mb-2">도전! 영단어 객관식 퀴즈</h2>
+                    <p class="text-slate-500 mb-6 text-sm max-w-md mx-auto">전체 단어 20개 중에서 10문제가 무작위로 출제됩니다. 준비되셨나요?</p>
+                    <button onclick="startQuiz()" class="px-8 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-lg rounded-2xl transition shadow-lg shadow-emerald-200 transform active:scale-95">
+                        퀴즈 시작하기!
+                    </button>
+                </div>
+
+                <!-- 퀴즈 진행 화면 -->
+                <div id="quiz-play" class="hidden">
+                    <div class="flex justify-between items-center mb-4 pb-3 border-b border-dashed border-emerald-100">
+                        <span class="text-emerald-700 font-black" id="quiz-progress-text">문제 1 / 10</span>
+                        <span class="text-amber-600 font-bold flex items-center gap-1">
+                            <i data-lucide="heart" class="w-5 h-5 text-red-400 fill-red-400"></i>
+                            점수: <span id="quiz-score">0</span>점
+                        </span>
+                    </div>
+
+                    <!-- 문제 박스 -->
+                    <div class="bg-emerald-50 p-6 rounded-2xl text-center mb-6 border border-emerald-100 relative">
+                        <!-- 발음 바로 듣기 버튼 -->
+                        <button onclick="playQuizWordAudio()" class="absolute top-3 right-3 p-2 bg-white hover:bg-emerald-100 text-emerald-600 rounded-full shadow-sm transition">
+                            <i data-lucide="volume-2" class="w-5 h-5"></i>
+                        </button>
+                        <span class="text-5xl mb-2 inline-block" id="quiz-question-emoji">✈️</span>
+                        <p class="text-slate-500 text-xs font-semibold uppercase tracking-wider">이 단어의 알맞은 한글 뜻은?</p>
+                        <h3 class="text-3xl font-extrabold text-emerald-800 mt-2 tracking-wide" id="quiz-question-word">airplane</h3>
+                    </div>
+
+                    <!-- 보기 리스트 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="quiz-options">
+                        <!-- 보기 버튼이 자바스크립트로 추가됩니다 -->
+                    </div>
+
+                    <!-- 결과 피드백 안내 메세지 (정답/오답 알림) -->
+                    <div id="quiz-feedback" class="mt-6 text-center py-3 rounded-2xl hidden font-extrabold text-lg"></div>
+
+                    <!-- 다음 문제 버튼 -->
+                    <div class="mt-6 flex justify-end">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold rounded-xl transition hidden shadow-md">
+                            다음 문제 가기 >
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 퀴즈 최종 결과 화면 -->
+                <div id="quiz-result" class="hidden text-center py-10">
+                    <div class="text-6xl mb-4" id="quiz-result-emoji">🎉</div>
+                    <h2 class="text-3xl title-font text-slate-800 mb-2">퀴즈를 모두 완료했습니다!</h2>
+                    <p class="text-lg font-bold text-slate-600 mb-6">
+                        최종 점수: <span class="text-emerald-600 text-2xl font-black" id="quiz-final-score">0</span> / 100 점
+                    </p>
+                    <div class="max-w-md mx-auto bg-slate-50 p-4 rounded-2xl mb-6 border text-left text-sm text-slate-600" id="quiz-summary">
+                        <!-- 오답 혹은 격려 한마디 -->
+                    </div>
+                    <div class="flex gap-4 justify-center">
+                        <button onclick="startQuiz()" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl transition shadow-md">
+                            다시 도전하기
+                        </button>
+                        <button onclick="switchTab('list')" class="px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl transition">
+                            단어장으로 가기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- (4) 매칭 게임 모드 (Matching Game) -->
+        <section id="sect-match" class="tab-content hidden">
+            <div class="bg-white p-6 rounded-3xl shadow-md border-4 border-purple-100">
+                <!-- 게임 시작 화면 -->
+                <div id="match-setup" class="text-center py-8">
+                    <span class="text-5xl mb-4 inline-block">🧩</span>
+                    <h2 class="text-2xl font-extrabold text-slate-800 mb-2">영단어 짝 맞추기 게임</h2>
+                    <p class="text-slate-500 mb-6 text-sm max-w-md mx-auto">영어 단어 카드와 한국어 뜻 카드를 하나씩 눌러 올바르게 짝을 맺어주세요. 제한시간은 60초입니다!</p>
+                    <button onclick="startMatchGame()" class="px-8 py-3.5 bg-purple-500 hover:bg-purple-600 text-white font-black text-lg rounded-2xl transition shadow-lg shadow-purple-200 transform active:scale-95">
+                        게임 시작하기!
+                    </button>
+                </div>
+
+                <!-- 게임 진행 화면 -->
+                <div id="match-play" class="hidden">
+                    <div class="flex justify-between items-center mb-6 pb-3 border-b border-dashed border-purple-100">
+                        <span class="text-purple-700 font-black flex items-center gap-1">
+                            <i data-lucide="timer" class="w-5 h-5"></i>
+                            남은 시간: <span id="match-timer" class="text-red-500 font-extrabold">60</span>초
+                        </span>
+                        <span class="text-slate-600 font-bold">
+                            맞춘 개수: <span id="match-score" class="text-purple-600 font-extrabold">0 / 8</span>쌍
+                        </span>
+                    </div>
+
+                    <!-- 매칭 그리드 (4x4 구조) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="match-grid">
+                        <!-- 동적으로 카드 16개가 생성됩니다 (8개 영어, 8개 뜻) -->
+                    </div>
+                </div>
+
+                <!-- 게임 결과 화면 -->
+                <div id="match-result" class="hidden text-center py-10">
+                    <div class="text-6xl mb-4" id="match-result-emoji">👑</div>
+                    <h2 class="text-3xl title-font text-slate-800 mb-2" id="match-result-title">멋진 기록이에요!</h2>
+                    <p class="text-lg font-bold text-slate-600 mb-6" id="match-result-text">
+                        성공한 개수: 8쌍 완료!
+                    </p>
+                    <div class="flex gap-4 justify-center">
+                        <button onclick="startMatchGame()" class="px-6 py-3 bg-purple-500 hover:bg-purple-600 text-white font-bold rounded-xl transition shadow-md">
+                            다시 게임하기
+                        </button>
+                        <button onclick="switchTab('list')" class="px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl transition">
+                            단어장으로 가기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 커스텀 알림/피드백 모달 창 (기본 alert 대신 시각적 연출) -->
+    <div id="custom-modal" class="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white p-6 rounded-3xl max-w-xs w-full text-center border-4 border-pink-100 shadow-xl transform scale-95 transition-all">
+            <div class="text-5xl mb-3" id="modal-emoji">⭐</div>
+            <h3 class="text-xl font-extrabold text-slate-800 mb-2" id="modal-title">알림</h3>
+            <p class="text-slate-600 mb-4 text-sm" id="modal-message">성공 메시지</p>
+            <button onclick="closeModal()" class="w-full py-2.5 bg-pink-500 hover:bg-pink-600 text-white font-bold rounded-xl transition">
+                확인
+            </button>
+        </div>
+    </div>
+
+    <!-- JS 로직 작성 -->
+    <script>
+        // --- (A) 단어 데이터 세팅 (이미지 기반 20개 영단어 및 뜻, 이모지 매칭) ---
+        const vocabData = [
+            { english: "airplane", korean: "비행기", emoji: "✈️" },
+            { english: "bear", korean: "곰, 참다(견디다)", emoji: "🐻" },
+            { english: "boat", korean: "배", emoji: "⛵" },
+            { english: "ice", korean: "얼음", emoji: "🧊" },
+            { english: "if", korean: "만약 ~라면", emoji: "❓" },
+            { english: "keep", korean: "계속(유지, 보관)하다", emoji: "🔒" },
+            { english: "key", korean: "열쇠, 중요한", emoji: "🔑" },
+            { english: "name", korean: "이름", emoji: "📛" },
+            { english: "of", korean: "~의", emoji: "💙" },
+            { english: "old", korean: "나이가 많은, 오래된", emoji: "👴" },
+            { english: "out", korean: "밖에", emoji: "🚪" },
+            { english: "page", korean: "쪽수", emoji: "📖" },
+            { english: "phone", korean: "전화", emoji: "📞" },
+            { english: "rabbit", korean: "토끼", emoji: "🐰" },
+            { english: "return", korean: "돌아오다", emoji: "🔄" },
+            { english: "space", korean: "우주, 공간, 여백", emoji: "🚀" },
+            { english: "textbook", korean: "교과서", emoji: "📗" },
+            { english: "tiger", korean: "호랑이", emoji: "🐯" },
+            { english: "top", korean: "꼭대기", emoji: "🏔️" },
+            { english: "with", korean: "~와 함께", emoji: "🧑‍🤝‍🧑" }
+        ];
+
+        // --- (B) 글로벌 앱 상태값 관리 ---
+        let currentTab = 'list';
+        let showKorean = true; // 단어장 한글 뜻 숨김 여부
+        
+        // 플래시 카드 상태값
+        let flashWords = [...vocabData];
+        let currentFlashIndex = 0;
+        let isCardFlipped = false;
+
+        // 퀴즈 상태값
+        let quizQuestions = [];
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let isQuizAnswered = false;
+
+        // 매칭 게임 상태값
+        let matchCards = [];
+        let selectedMatchCards = [];
+        let matchTimerInterval = null;
+        let matchSecondsLeft = 60;
+        let matchedCount = 0;
+
+        // --- (C) 앱 이니셜라이징 (로딩 완료 시 구동) ---
+        window.onload = function() {
+            lucide.createIcons();
+            renderVocabList();
+            initFlashCards();
+        };
+
+        // --- (D) 공통 편의 기능: 음성 합성 발음하기 (Speech Synthesis) ---
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // 진행 중인 음성 취소
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                // 5학년 학생들이 잘 들을 수 있도록 살짝 느리게 설정
+                utterance.rate = 0.85; 
+                window.speechSynthesis.speak(utterance);
+            } else {
+                showVisualModal("🔇 지원 안 됨", "사용 중인 브라우저가 음성 합성 기능을 지원하지 않아요.");
+            }
+        }
+
+        // 전체 단어 발음 연속 재생기
+        async function speakAll() {
+            for (let word of vocabData) {
+                speak(word.english);
+                // 발음 후 짧은 딜레이
+                await new Promise(resolve => setTimeout(resolve, 1500));
+            }
+        }
+
+        // --- (E) 모달 팝업 도구 (기본 Alert 대신) ---
+        function showVisualModal(emoji, title, msg) {
+            document.getElementById('modal-emoji').innerText = emoji;
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-message').innerText = msg;
+            
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // --- (F) 탭 전환 로직 ---
+        function switchTab(tabId) {
+            currentTab = tabId;
+            
+            // 모든 탭 숨김 처리
+            document.querySelectorAll('.tab-content').forEach(element => {
+                element.classList.add('hidden');
+                element.classList.remove('block');
+            });
+
+            // 선택된 탭만 활성화
+            document.getElementById(`sect-${tabId}`).classList.remove('hidden');
+            document.getElementById(`sect-${tabId}`).classList.add('block');
+
+            // 네비게이션 버튼 스타일 초기화
+            const tabs = ['list', 'flash', 'quiz', 'match'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabId) {
+                    // 선택된 탭의 개성 있는 테마 색상 적용
+                    btn.className = `flex-1 py-3 text-sm sm:text-base font-bold rounded-xl transition duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 bg-gradient-to-r ${getTabTheme(t)} shadow-sm border border-slate-200`;
+                } else {
+                    btn.className = `flex-1 py-3 text-sm sm:text-base font-bold rounded-xl transition duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 text-slate-600 hover:bg-slate-50`;
+                }
+            });
+
+            // 탭별 추가 이벤트 초기화
+            if (tabId === 'flash') {
+                resetFlashCard();
+            } else if (tabId === 'quiz') {
+                resetQuiz();
+            } else if (tabId === 'match') {
+                resetMatchGame();
+            }
+        }
+
+        function getTabTheme(tab) {
+            switch(tab) {
+                case 'list': return 'from-pink-100 to-pink-200 text-pink-700';
+                case 'flash': return 'from-sky-100 to-sky-200 text-sky-700';
+                case 'quiz': return 'from-emerald-100 to-emerald-200 text-emerald-700';
+                case 'match': return 'from-purple-100 to-purple-200 text-purple-700';
+            }
+        }
+
+        // --- (G) 1. 단어장 모드 구동 코드 ---
+        function renderVocabList() {
+            const grid = document.getElementById('words-grid');
+            grid.innerHTML = '';
+
+            vocabData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-4 rounded-2xl border-2 border-slate-100 shadow-sm hover:shadow-md transition duration-200 flex items-center justify-between";
+                
+                card.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl bg-slate-50 p-2 rounded-xl border border-slate-100">${item.emoji}</span>
+                        <div>
+                            <span class="text-xs font-bold text-pink-400">Word ${index + 1}</span>
+                            <h4 class="text-xl font-extrabold text-slate-800 tracking-wide">${item.english}</h4>
+                            <p class="text-sm font-semibold text-slate-500 mt-0.5 korean-meaning" data-meaning="${item.korean}">
+                                ${showKorean ? item.korean : '❓ 클릭해서 확인'}
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="speak('${item.english}')" class="p-3 bg-pink-50 text-pink-500 rounded-full hover:bg-pink-100 transition shadow-sm" title="발음 듣기">
+                        <i data-lucide="volume-2" class="w-5 h-5"></i>
+                    </button>
+                `;
+                
+                // 한글 뜻 숨기기 상태에서 개별 뜻을 클릭하면 보일 수 있는 기능 추가
+                const meaningText = card.querySelector('.korean-meaning');
+                meaningText.addEventListener('click', () => {
+                    meaningText.innerText = item.korean;
+                    meaningText.className = "text-sm font-bold text-pink-600 mt-0.5 cursor-pointer";
+                });
+
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function toggleKoreanMeanings() {
+            showKorean = !showKorean;
+            const btnText = document.getElementById('toggle-btn-text');
+            const icon = document.getElementById('toggle-eye-icon');
+
+            if (showKorean) {
+                btnText.innerText = "뜻 숨기기";
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                btnText.innerText = "뜻 보이기";
+                icon.setAttribute('data-lucide', 'eye');
+            }
+            renderVocabList();
+        }
+
+
+        // --- (H) 2. 플래시 카드 모드 구동 코드 ---
+        function initFlashCards() {
+            const innerCard = document.getElementById('flash-card-inner');
+            // 뒤집기 토글 바인딩
+            innerCard.onclick = function() {
+                isCardFlipped = !isCardFlipped;
+                if (isCardFlipped) {
+                    innerCard.classList.add('rotate-y-180');
+                } else {
+                    innerCard.classList.remove('rotate-y-180');
+                }
+            };
+            updateFlashCardUI();
+        }
+
+        function updateFlashCardUI() {
+            if (flashWords.length === 0) return;
+            const current = flashWords[currentFlashIndex];
+            
+            // 데이터 매핑
+            document.getElementById('card-index-tag').innerText = `${currentFlashIndex + 1} / ${flashWords.length}`;
+            document.getElementById('card-front-emoji').innerText = current.emoji;
+            document.getElementById('card-front-word').innerText = current.english;
+            document.getElementById('card-back-meaning').innerText = current.korean;
+            document.getElementById('card-back-word').innerText = current.english;
+            
+            // 앞면일 때 원어민 목소리로 즉시 재생 (자동 읽기)
+            if (!isCardFlipped) {
+                speak(current.english);
+            }
+        }
+
+        function resetFlashCard() {
+            isCardFlipped = false;
+            document.getElementById('flash-card-inner').classList.remove('rotate-y-180');
+            updateFlashCardUI();
+        }
+
+        function playCurrentWordAudio() {
+            speak(flashWords[currentFlashIndex].english);
+        }
+
+        function prevCard() {
+            isCardFlipped = false;
+            document.getElementById('flash-card-inner').classList.remove('rotate-y-180');
+            
+            setTimeout(() => {
+                if (currentFlashIndex > 0) {
+                    currentFlashIndex--;
+                } else {
+                    currentFlashIndex = flashWords.length - 1; // 무한 반복
+                }
+                updateFlashCardUI();
+            }, 150); // 카드 뒤집기 복원 시간 딜레이
+        }
+
+        function nextCard() {
+            isCardFlipped = false;
+            document.getElementById('flash-card-inner').classList.remove('rotate-y-180');
+
+            setTimeout(() => {
+                if (currentFlashIndex < flashWords.length - 1) {
+                    currentFlashIndex++;
+                } else {
+                    currentFlashIndex = 0; // 무한 반복
+                }
+                updateFlashCardUI();
+            }, 150);
+        }
+
+        function shuffleCards() {
+            // Fisher-Yates shuffle 알고리즘으로 카드 섞기
+            for (let i = flashWords.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [flashWords[i], flashWords[j]] = [flashWords[j], flashWords[i]];
+            }
+            currentFlashIndex = 0;
+            resetFlashCard();
+            showVisualModal("🔀 카드 섞기", "카드가 무작위로 뒤섞였습니다!", "새로운 마음으로 공부해 봐요.");
+        }
+
+
+        // --- (I) 3. 객관식 퀴즈 모드 구동 코드 ---
+        function resetQuiz() {
+            document.getElementById('quiz-setup').classList.remove('hidden');
+            document.getElementById('quiz-play').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+        }
+
+        function startQuiz() {
+            // 20개 중 10개 문제 무작위 추출
+            const shuffled = [...vocabData].sort(() => 0.5 - Math.random());
+            quizQuestions = shuffled.slice(0, 10);
+            
+            currentQuizIndex = 0;
+            quizScore = 0;
+            isQuizAnswered = false;
+
+            document.getElementById('quiz-setup').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-play').classList.remove('hidden');
+
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            isQuizAnswered = false;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const current = quizQuestions[currentQuizIndex];
+            document.getElementById('quiz-progress-text').innerText = `문제 ${currentQuizIndex + 1} / 10`;
+            document.getElementById('quiz-score').innerText = quizScore;
+
+            // 문제 콘텐츠 세팅
+            document.getElementById('quiz-question-emoji').innerText = current.emoji;
+            document.getElementById('quiz-question-word').innerText = current.english;
+
+            // 영어 음성 즉시 읽기
+            speak(current.english);
+
+            // 4지선다 보기 만들기
+            const options = [current.korean]; // 정답 포함
+            
+            // 오답 3개 무작위 선택
+            const otherMeanings = vocabData
+                .filter(item => item.english !== current.english)
+                .map(item => item.korean);
+            
+            const shuffledOthers = otherMeanings.sort(() => 0.5 - Math.random());
+            options.push(shuffledOthers[0], shuffledOthers[1], shuffledOthers[2]);
+
+            // 보기 섞기
+            const finalOptions = options.sort(() => 0.5 - Math.random());
+
+            // 렌더링
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            finalOptions.forEach((optText, index) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full py-4 px-6 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 font-bold rounded-2xl border-2 border-slate-200 hover:border-emerald-300 text-left transition duration-200 text-sm sm:text-base flex items-center gap-2";
+                btn.innerHTML = `
+                    <span class="w-7 h-7 bg-white border-2 text-slate-400 border-slate-200 rounded-full flex items-center justify-center text-xs font-black shrink-0">${index + 1}</span>
+                    <span class="meaning-text">${optText}</span>
+                `;
+                btn.onclick = () => selectQuizAnswer(btn, optText === current.korean);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function playQuizWordAudio() {
+            speak(quizQuestions[currentQuizIndex].english);
+        }
+
+        function selectQuizAnswer(selectedBtn, isCorrect) {
+            if (isQuizAnswered) return; // 한 번 기회만 제공
+            isQuizAnswered = true;
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.remove('hidden');
+
+            // 정답 처리
+            if (isCorrect) {
+                quizScore += 10;
+                document.getElementById('quiz-score').innerText = quizScore;
+                selectedBtn.className = "w-full py-4 px-6 bg-emerald-100 border-2 border-emerald-400 text-emerald-800 font-extrabold rounded-2xl text-left text-sm sm:text-base flex items-center gap-2";
+                
+                // 번호 표시를 체크로 전환
+                selectedBtn.querySelector('span:first-child').className = "w-7 h-7 bg-emerald-500 border-2 text-white border-emerald-500 rounded-full flex items-center justify-center text-xs font-black shrink-0";
+                selectedBtn.querySelector('span:first-child').innerHTML = "✓";
+
+                feedback.className = "mt-6 text-center py-3 bg-emerald-100 text-emerald-800 rounded-2xl font-extrabold text-lg border border-emerald-200";
+                feedback.innerHTML = "🎉 딩동댕! 아주 훌륭해요! 💯";
+            } else {
+                // 오답 처리
+                selectedBtn.className = "w-full py-4 px-6 bg-red-100 border-2 border-red-400 text-red-800 font-extrabold rounded-2xl text-left text-sm sm:text-base flex items-center gap-2";
+                
+                selectedBtn.querySelector('span:first-child').className = "w-7 h-7 bg-red-500 border-2 text-white border-red-500 rounded-full flex items-center justify-center text-xs font-black shrink-0";
+                selectedBtn.querySelector('span:first-child').innerHTML = "✕";
+
+                // 정답 단어 하이라이트 표시
+                const correctMeaning = quizQuestions[currentQuizIndex].korean;
+                const buttons = document.getElementById('quiz-options').children;
+                for (let btn of buttons) {
+                    if (btn.querySelector('.meaning-text').innerText === correctMeaning) {
+                        btn.className = "w-full py-4 px-6 bg-emerald-100 border-2 border-emerald-400 text-emerald-800 font-extrabold rounded-2xl text-left text-sm sm:text-base flex items-center gap-2 animate-pulse";
+                    }
+                }
+
+                feedback.className = "mt-6 text-center py-3 bg-red-500/10 text-red-700 rounded-2xl font-extrabold text-lg border border-red-200";
+                feedback.innerHTML = "💡 아쉬워요! 정답을 확인해보세요.";
+            }
+
+            // 다음문제 버튼 공개
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIndex < 9) {
+                currentQuizIndex++;
+                loadQuizQuestion();
+            } else {
+                // 최종 결과
+                document.getElementById('quiz-play').classList.add('hidden');
+                document.getElementById('quiz-result').classList.remove('hidden');
+                
+                document.getElementById('quiz-final-score').innerText = quizScore;
+                
+                const resultEmoji = document.getElementById('quiz-result-emoji');
+                const summary = document.getElementById('quiz-summary');
+
+                if (quizScore === 100) {
+                    resultEmoji.innerText = "👑";
+                    summary.innerHTML = "<strong>🏆 백만점 천재!</strong><br>모든 영단어 문제를 완벽하게 통과했습니다! 정말 대단한 실력인걸요?";
+                } else if (quizScore >= 80) {
+                    resultEmoji.innerText = "⭐";
+                    summary.innerHTML = "<strong>👍 참 잘했어요!</strong><br>단어 실력이 아주 우수해요. 틀린 부분만 살짝 눈여겨보고 다시 100점에 도전해보세요!";
+                } else {
+                    resultEmoji.innerText = "💪";
+                    summary.innerHTML = "<strong>🔥 파이팅!</strong><br>조금만 더 복습하면 훨씬 잘할 수 있어요. 단어장에서 뜻 숨기기를 사용해 다시 외운 후에 또 만나요!";
+                }
+            }
+        }
+
+
+        // --- (J) 4. 매칭 게임 모드 구동 코드 ---
+        function resetMatchGame() {
+            if (matchTimerInterval) clearInterval(matchTimerInterval);
+            document.getElementById('match-setup').classList.remove('hidden');
+            document.getElementById('match-play').classList.add('hidden');
+            document.getElementById('match-result').classList.add('hidden');
+        }
+
+        function startMatchGame() {
+            document.getElementById('match-setup').classList.add('hidden');
+            document.getElementById('match-result').classList.add('hidden');
+            document.getElementById('match-play').classList.remove('hidden');
+
+            // 8개 무작위 단어 선정
+            const selectedWords = [...vocabData].sort(() => 0.5 - Math.random()).slice(0, 8);
+            
+            // 영어 카드 8개와 한국어 카드 8개 만들기
+            const cardPool = [];
+            selectedWords.forEach(w => {
+                // 영어 카드
+                cardPool.push({
+                    id: `eng-${w.english}`,
+                    matchKey: w.english,
+                    text: w.english,
+                    emoji: w.emoji,
+                    type: 'english'
+                });
+                // 한국어 카드
+                cardPool.push({
+                    id: `kor-${w.english}`,
+                    matchKey: w.english,
+                    text: w.korean,
+                    emoji: '',
+                    type: 'korean'
+                });
+            });
+
+            // 카드 리스트 무작위 셔플
+            matchCards = cardPool.sort(() => 0.5 - Math.random());
+            selectedMatchCards = [];
+            matchedCount = 0;
+            matchSecondsLeft = 60;
+
+            document.getElementById('match-score').innerText = "0 / 8";
+            document.getElementById('match-timer').innerText = matchSecondsLeft;
+
+            renderMatchGrid();
+
+            // 타이머 구동
+            if (matchTimerInterval) clearInterval(matchTimerInterval);
+            matchTimerInterval = setInterval(() => {
+                matchSecondsLeft--;
+                document.getElementById('match-timer').innerText = matchSecondsLeft;
+                
+                if (matchSecondsLeft <= 0) {
+                    clearInterval(matchTimerInterval);
+                    finishMatchGame(false);
+                }
+            }, 1000);
+        }
+
+        function renderMatchGrid() {
+            const grid = document.getElementById('match-grid');
+            grid.innerHTML = '';
+
+            matchCards.forEach(card => {
+                const button = document.createElement('button');
+                button.id = card.id;
+                
+                // 귀엽고 둥글둥글한 박스 형태의 카드 제작
+                button.className = "h-24 p-2 rounded-2xl border-2 border-slate-200 bg-white hover:bg-purple-50 text-slate-700 font-extrabold flex flex-col items-center justify-center transition-all duration-200 shadow-sm relative overflow-hidden break-all";
+                
+                // 내부에 이모지와 텍스트 렌더링
+                const emojiSpan = card.emoji ? `<span class="text-2xl mb-1">${card.emoji}</span>` : '';
+                button.innerHTML = `
+                    ${emojiSpan}
+                    <span class="text-xs sm:text-sm text-center tracking-tight leading-tight px-1">${card.text}</span>
+                `;
+
+                button.onclick = () => selectMatchCard(card);
+                grid.appendChild(button);
+            });
+        }
+
+        function selectMatchCard(card) {
+            const button = document.getElementById(card.id);
+
+            // 이미 이미 매치되었거나 이미 선택한 카드인 경우 통과
+            if (button.classList.contains('opacity-0') || selectedMatchCards.some(c => c.id === card.id)) {
+                return;
+            }
+
+            // 선택 스타일 부여
+            button.className = "h-24 p-2 rounded-2xl border-2 border-purple-500 bg-purple-100 text-purple-900 font-extrabold flex flex-col items-center justify-center scale-95 transition-all duration-200 shadow-inner break-all";
+            
+            selectedMatchCards.push(card);
+
+            // 영어 카드 클릭 시 원어민 발음 보조 지원
+            if (card.type === 'english') {
+                speak(card.text);
+            }
+
+            // 2개 카드를 선택했을 때 확인 작업 진행
+            if (selectedMatchCards.length === 2) {
+                const card1 = selectedMatchCards[0];
+                const card2 = selectedMatchCards[1];
+
+                // 다른 유형의 두 카드가 같은 matchKey를 가지고 있다면 '성공'
+                if (card1.type !== card2.type && card1.matchKey === card2.matchKey) {
+                    matchedCount++;
+                    document.getElementById('match-score').innerText = `${matchedCount} / 8`;
+                    
+                    setTimeout(() => {
+                        // 카드를 연출 효과와 함께 화면에서 안 보이도록 처리
+                        const btn1 = document.getElementById(card1.id);
+                        const btn2 = document.getElementById(card2.id);
+                        
+                        btn1.className = "h-24 p-2 rounded-2xl bg-emerald-100 border-2 border-emerald-400 text-emerald-800 font-extrabold flex flex-col items-center justify-center scale-90 duration-300 pointer-events-none break-all opacity-40";
+                        btn2.className = "h-24 p-2 rounded-2xl bg-emerald-100 border-2 border-emerald-400 text-emerald-800 font-extrabold flex flex-col items-center justify-center scale-90 duration-300 pointer-events-none break-all opacity-40";
+
+                        // 모든 매칭을 완수한 경우
+                        if (matchedCount === 8) {
+                            clearInterval(matchTimerInterval);
+                            finishMatchGame(true);
+                        }
+                    }, 400);
+
+                } else {
+                    // 미매치 실패 연출 복원
+                    setTimeout(() => {
+                        const btn1 = document.getElementById(card1.id);
+                        const btn2 = document.getElementById(card2.id);
+                        
+                        btn1.className = "h-24 p-2 rounded-2xl border-2 border-red-300 bg-red-50 text-red-800 font-extrabold flex flex-col items-center justify-center duration-200 break-all";
+                        btn2.className = "h-24 p-2 rounded-2xl border-2 border-red-300 bg-red-50 text-red-800 font-extrabold flex flex-col items-center justify-center duration-200 break-all";
+                        
+                        setTimeout(() => {
+                            btn1.className = "h-24 p-2 rounded-2xl border-2 border-slate-200 bg-white hover:bg-purple-50 text-slate-700 font-extrabold flex flex-col items-center justify-center transition-all duration-200 shadow-sm break-all";
+                            btn2.className = "h-24 p-2 rounded-2xl border-2 border-slate-200 bg-white hover:bg-purple-50 text-slate-700 font-extrabold flex flex-col items-center justify-center transition-all duration-200 shadow-sm break-all";
+                        }, 500);
+                    }, 400);
+                }
+
+                // 선택된 임시 리스트 비우기
+                selectedMatchCards = [];
+            }
+        }
+
+        function finishMatchGame(isWin) {
+            document.getElementById('match-play').classList.add('hidden');
+            document.getElementById('match-result').classList.remove('hidden');
+
+            const title = document.getElementById('match-result-title');
+            const text = document.getElementById('match-result-text');
+            const emoji = document.getElementById('match-result-emoji');
+
+            if (isWin) {
+                emoji.innerText = "👑";
+                title.innerText = "대성공! 멋진 기록이에요!";
+                text.innerHTML = `모든 카드의 짝을 맞추는 데 성공했습니다!<br><span class="text-purple-600 font-bold">남은 시간: ${matchSecondsLeft}초</span>`;
+            } else {
+                emoji.innerText = "⏰";
+                title.innerText = "아쉽게 시간이 다 끝났어요!";
+                text.innerHTML = `제한시간 60초가 초과되었습니다.<br><span class="text-slate-600 font-bold">성공한 개수: ${matchedCount}쌍 완료!</span><br>다시 도전해 볼까요?`;
+            }
+        }
+    </script>
+</body>
+</html>
